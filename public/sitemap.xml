@@ -6,7 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url><loc>https://indlop.com/about/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://indlop.com/leadership/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://indlop.com/features/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://indlop.com/why-indlop/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://indlop.com/privacy/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

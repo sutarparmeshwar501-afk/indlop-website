@@ -22,7 +22,6 @@ export default defineConfig(() => {
           faq: path.resolve(__dirname, 'faq/index.html'),
           features: path.resolve(__dirname, 'features/index.html'),
           join: path.resolve(__dirname, 'join/index.html'),
-          leadership: path.resolve(__dirname, 'leadership/index.html'),
           privacy: path.resolve(__dirname, 'privacy/index.html'),
           whyIndlop: path.resolve(__dirname, 'why-indlop/index.html'),
           admin: path.resolve(__dirname, 'admin/index.html'),
