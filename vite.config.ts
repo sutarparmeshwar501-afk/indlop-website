@@ -15,6 +15,7 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          parmeshwar: path.resolve(__dirname, 'parmeshwar/index.html'),
           about: path.resolve(__dirname, 'about/index.html'),
           community: path.resolve(__dirname, 'community/index.html'),
           contact: path.resolve(__dirname, 'contact/index.html'),
