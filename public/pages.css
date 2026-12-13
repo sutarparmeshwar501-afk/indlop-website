@@ -114,3 +114,93 @@
 /* Contrast fixes for light FAQ surfaces and the Community editorial note. */
 .faq-page-layout .faq-list{border-top-color:#bbb}.faq-page-layout .faq-list details{border-color:#ddd}.faq-page-layout .faq-list summary{color:#111}.faq-page-layout .faq-answer{color:#5f5f5f}.desktop-nav a.is-active,.mobile-nav a.is-active{color:#111}.desktop-nav a.is-active:after{background:#111}.community-manifesto{max-width:880px;padding:28px 0 0;border-top:1px solid #bbb}.community-manifesto p{max-width:760px;margin:35px 0 0;font:clamp(28px,4vw,48px)/1.15 var(--serif);letter-spacing:-.04em;color:#222}
 .legal-card p{white-space:pre-line;line-height:1.7}
+
+/* INDlop Join Waitlist — Premium Form Card */
+.page-form-layout > .contact-form {
+  padding: 38px;
+  border: 1px solid #e8e8e6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.055);
+  margin-top: 0;
+}
+
+.page-form-layout > .contact-form .form-row {
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.page-form-layout > .contact-form .form-row label {
+  color: #292929;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page-form-layout > .contact-form .form-row input,
+.page-form-layout > .contact-form .form-row textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #e5e5e3;
+  border-radius: 10px;
+  background: #f8f8f7;
+  color: #111;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: none;
+  transform: none;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.page-form-layout > .contact-form .form-row textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.page-form-layout > .contact-form .form-row input:focus,
+.page-form-layout > .contact-form .form-row textarea:focus {
+  border-color: #777;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, .045);
+  outline: none;
+  transform: none;
+}
+
+.page-form-layout > .contact-form .form-row input::placeholder,
+.page-form-layout > .contact-form .form-row textarea::placeholder {
+  color: #a0a09d;
+}
+
+.page-form-layout > .contact-form .button-submit {
+  min-height: 58px;
+  margin-top: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.page-form-layout > .contact-form .button-submit:hover {
+  background: #303030;
+  transform: translateY(-1px);
+}
+
+.page-form-layout > .contact-form .form-status {
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .page-form-layout > .contact-form {
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .045);
+  }
+
+  .page-form-layout > .contact-form .form-row {
+    margin-bottom: 22px;
+  }
+}
