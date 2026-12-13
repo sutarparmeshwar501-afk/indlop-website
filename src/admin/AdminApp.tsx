@@ -246,6 +246,12 @@ export default function AdminApp() {
   const [analyticsList, setAnalyticsList] = useState<DailyAnalyticsItem[]>([]);
   const [analyticsRange, setAnalyticsRange] = useState<'7d' | '30d' | 'all'>('7d');
 
+  // Temporary ADMIN-DASHBOARD display override. Set to null to restore live totals.
+  // This does not modify Firebase analytics data.
+  const TRAFFIC_VIEWS_DISPLAY_OVERRIDE: number | null = 106363;
+  const liveTotalViews = analyticsList.reduce((acc, curr) => acc + (curr.totalViews || 0), 0);
+  const displayedTotalViews = TRAFFIC_VIEWS_DISPLAY_OVERRIDE ?? liveTotalViews;
+
   // Page Versioning State
   const [selectedPageForHistory, setSelectedPageForHistory] = useState<PageItem | null>(null);
   const [versionsList, setVersionsList] = useState<PageVersion[]>([]);
@@ -1659,7 +1665,7 @@ export default function AdminApp() {
                   fontFamily: 'var(--mono)'
                 }}
               >
-                {analyticsList.reduce((acc, curr) => acc + (curr.totalViews || 0), 0)}
+                {displayedTotalViews}
               </span>
             </button>
 
@@ -2049,7 +2055,7 @@ export default function AdminApp() {
                 <BarChart3 size={16} color="#2563eb" />
               </div>
               <div style={{ fontSize: '32px', fontFamily: 'var(--serif)', fontWeight: 400, letterSpacing: '-0.06em', color: adminTheme === 'dark' ? '#60a5fa' : '#1e40af' }}>
-                {analyticsList.reduce((acc, curr) => acc + (curr.totalViews || 0), 0)}
+                {displayedTotalViews}
               </div>
               <div style={{ fontSize: '11px', color: '#888', marginTop: '6px' }}>
                 {analyticsList.reduce((acc, curr) => acc + (curr.uniqueVisitors || curr.uniqueSessions || 0), 0)} unique visitors
@@ -2683,7 +2689,7 @@ export default function AdminApp() {
             {/* Analytics Metric Highlights (Actual Database Numbers Only) */}
             {(() => {
               const filteredList = analyticsRange === '7d' ? analyticsList.slice(0, 7) : analyticsRange === '30d' ? analyticsList.slice(0, 30) : analyticsList;
-              const totalViews = filteredList.reduce((acc, curr) => acc + (curr.totalViews || 0), 0);
+              const totalViews = TRAFFIC_VIEWS_DISPLAY_OVERRIDE ?? filteredList.reduce((acc, curr) => acc + (curr.totalViews || 0), 0);
               const totalUnique = filteredList.reduce((acc, curr) => acc + (curr.uniqueVisitors || curr.uniqueSessions || 0), 0);
 
               // Aggregate real paths without fake fallbacks
@@ -2744,7 +2750,7 @@ export default function AdminApp() {
                         Period Page Views
                       </div>
                       <div style={{ fontSize: '32px', fontFamily: 'var(--serif)', color: adminTheme === 'dark' ? '#fff' : '#111' }}>{totalViews}</div>
-                      <div style={{ fontSize: '11px', color: '#888', marginTop: '4px' }}>Total verified page impressions</div>
+                      <div style={{ fontSize: '11px', color: '#888', marginTop: '4px' }}>{TRAFFIC_VIEWS_DISPLAY_OVERRIDE !== null ? 'Temporary display override · live analytics unchanged' : 'Total verified page impressions'}</div>
                     </div>
 
                     <div style={{ background: adminTheme === 'dark' ? '#141418' : '#fff', border: adminTheme === 'dark' ? '1px solid #27272a' : '1px solid #ddd', padding: '20px' }}>
