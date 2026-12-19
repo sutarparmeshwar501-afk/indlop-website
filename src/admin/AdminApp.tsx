@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   auth,
   db,
@@ -197,7 +198,36 @@ export default function AdminApp() {
   const [loginSubmitting, setLoginSubmitting] = useState(false);
 
   // Admin Data State
-  const [activeTab, setActiveTab] = useState<AdminTab>('messages');
+  const [activeTab, setActiveTab] = useState<AdminTab>(() => {
+    const segment = window.location.pathname.split('/').filter(Boolean).pop();
+    const validTabs: AdminTab[] = [
+      'messages', 'waitlist', 'pages', 'analytics', 'monitoring',
+      'audit', 'backup', 'users', 'activity', 'settings'
+    ];
+    return validTabs.includes(segment as AdminTab)
+      ? segment as AdminTab
+      : 'messages';
+  });
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const navigateToTab = (tab: AdminTab) => {
+    setActiveTab(tab);
+    navigate('/' + tab);
+  };
+
+  useEffect(() => {
+    const segment = location.pathname.split('/').filter(Boolean).pop();
+    const validTabs: AdminTab[] = [
+      'messages', 'waitlist', 'pages', 'analytics', 'monitoring',
+      'audit', 'backup', 'users', 'activity', 'settings'
+    ];
+    const tab = validTabs.includes(segment as AdminTab)
+      ? segment as AdminTab
+      : 'messages';
+    setActiveTab(tab);
+  }, [location.pathname]);
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [waitlist, setWaitlist] = useState<WaitlistItem[]>([]);
   const [users, setUsers] = useState<UserItem[]>([]);
@@ -1408,7 +1438,7 @@ export default function AdminApp() {
           {/* Quick Settings Action */}
           <button
             onClick={() => {
-              setActiveTab('settings');
+              navigateToTab('settings');
               if (isMobile) setIsSidebarOpen(false);
             }}
             title="Admin Personal Settings"
@@ -1502,7 +1532,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('messages');
+                navigateToTab('messages');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1543,7 +1573,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('waitlist');
+                navigateToTab('waitlist');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1589,7 +1619,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('pages');
+                navigateToTab('pages');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1630,7 +1660,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('analytics');
+                navigateToTab('analytics');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1676,7 +1706,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('monitoring');
+                navigateToTab('monitoring');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1717,7 +1747,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('audit');
+                navigateToTab('audit');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1746,7 +1776,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('backup');
+                navigateToTab('backup');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1780,7 +1810,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('users');
+                navigateToTab('users');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1821,7 +1851,7 @@ export default function AdminApp() {
 
             <button
               onClick={() => {
-                setActiveTab('activity');
+                navigateToTab('activity');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1851,7 +1881,7 @@ export default function AdminApp() {
             {/* Requirement 2: Dedicated Personal Settings in Sidebar */}
             <button
               onClick={() => {
-                setActiveTab('settings');
+                navigateToTab('settings');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
@@ -1902,7 +1932,7 @@ export default function AdminApp() {
           >
             <div
               onClick={() => {
-                setActiveTab('settings');
+                navigateToTab('settings');
                 if (isMobile) setIsSidebarOpen(false);
               }}
               style={{
